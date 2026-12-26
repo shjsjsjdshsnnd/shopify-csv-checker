@@ -112,7 +112,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:14px;color
     <h2>Questions</h2>
     <dl>
       <dt>Is my file uploaded?</dt>
-      <dd>No. The check runs in this page with JavaScript, on your computer; the file, its name and its contents never leave your browser. The page counts visits anonymously with GoatCounter, without cookies: page views, the site a visitor came from, how big a checked file was (a range such as 50-499 rows) and which kinds of problem were found. Never the file, its name or its contents.</dd>
+      <dd>No. The check runs in this page with JavaScript, on your computer; the file, its name and its contents never leave your browser. The page counts visits anonymously with GoatCounter, without cookies: only page views and the site a visitor came from. Nothing about your file is sent.</dd>
       <dt>Does it fix the file?</dt>
       <dd>This page only finds and explains problems, so you can fix them by hand. If you'd rather not, the paid Shopify Product CSV Cleaner on Apify fixes what can be fixed safely, lists every change, and never guesses a value that could mean two things.</dd>
       <dt>Which files work?</dt>
@@ -131,13 +131,9 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:14px;color
 (function(){
 'use strict';
 var ACTOR_URL = 'https://apify.com/predictable_foothold/shopify-product-csv-cleaner';
-// Analytics: GoatCounter site 'hawxley' (no cookies). Sends only page views, referrers and
-// counts (rows bucket, problem ids); never file names or contents. See README.md.
+// Analytics: GoatCounter site 'hawxley' (no cookies). Sends only page views and referrers; nothing about
+// the checked file. See README.md.
 var GOATCOUNTER = 'hawxley';
-function track(path, title){
-  if (!GOATCOUNTER || !window.goatcounter || !window.goatcounter.count) return;
-  try { window.goatcounter.count({path: path, title: title || path, event: true}); } catch (e) {}
-}
 if (GOATCOUNTER) {
   var g = document.createElement('script'); g.async = true; g.src = 'https://gc.zgo.at/count.js';
   g.setAttribute('data-goatcounter', 'https://' + GOATCOUNTER + '.goatcounter.com/count'); document.head.appendChild(g);
@@ -178,8 +174,6 @@ function render(name, r){
       '<a class="btn" id="cta" href="' + ACTOR_URL + '?utm_source=csv-checker&utm_medium=web&utm_campaign=launch">Open the Cleaner on Apify</a></div>';
   }
   out.innerHTML = h;
-  var c = document.getElementById('cta');
-  if (c) c.addEventListener('click', function(){ track('cta-apify', 'Clicked through to Apify'); });
   out.scrollIntoView({behavior: 'smooth', block: 'start'});
 }
 function run(name, bytesOrText, size){
@@ -189,8 +183,6 @@ function run(name, bytesOrText, size){
     try { r = CsvCheck.check(bytesOrText, size); }
     catch (e) { out.innerHTML = '<p class="verdict err">The file could not be read: ' + esc(e.message) + '</p>'; return; }
     render(name, r);
-    track('check/' + (name === 'sample.csv' ? 'sample' : 'file') + '/' + bucket(r.rows), 'Checked a file');
-    r.problems.forEach(function(p, i){ setTimeout(function(){ track('problem/' + p.id, p.title); }, 1200 * (i + 1)); });  // spaced: GoatCounter refuses bursts (HTTP 429)
   }, 30);
 }
 function handle(file){
