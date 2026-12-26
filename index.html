@@ -112,7 +112,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:14px;color
     <h2>Questions</h2>
     <dl>
       <dt>Is my file uploaded?</dt>
-      <dd>No. The check runs in this page with JavaScript, on your computer; the file, its name and its contents never leave your browser. If anonymous visit counting is switched on, it uses no cookies and records only how big a checked file was (a range such as 50-499 rows) and which kinds of problem were found.</dd>
+      <dd>No. The check runs in this page with JavaScript, on your computer; the file, its name and its contents never leave your browser. The page counts visits anonymously with GoatCounter, without cookies: page views, the site a visitor came from, how big a checked file was (a range such as 50-499 rows) and which kinds of problem were found. Never the file, its name or its contents.</dd>
       <dt>Does it fix the file?</dt>
       <dd>This page only finds and explains problems, so you can fix them by hand. If you'd rather not, the paid Shopify Product CSV Cleaner on Apify fixes what can be fixed safely, lists every change, and never guesses a value that could mean two things.</dd>
       <dt>Which files work?</dt>
@@ -131,9 +131,9 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:14px;color
 (function(){
 'use strict';
 var ACTOR_URL = 'https://apify.com/predictable_foothold/shopify-product-csv-cleaner';
-// Analytics: off until the owner sets up a free GoatCounter site and fills in its code. Sends only page views and
+// Analytics: GoatCounter site 'hawxley' (no cookies). Sends only page views, referrers and
 // counts (rows bucket, problem ids); never file names or contents. See README.md.
-var GOATCOUNTER = '';
+var GOATCOUNTER = 'hawxley';
 function track(path, title){
   if (!GOATCOUNTER || !window.goatcounter || !window.goatcounter.count) return;
   try { window.goatcounter.count({path: path, title: title || path, event: true}); } catch (e) {}
