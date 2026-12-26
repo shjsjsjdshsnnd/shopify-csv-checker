@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Shopify Product CSV Checker: find import errors before you upload</title>
+<meta name="description" content="Check a Shopify product CSV in your browser before importing. Finds wrong separators, garbled accents, bad prices, empty handles, duplicate variants and barcodes damaged by Excel, and explains how to fix each one. Your file never leaves your computer.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%2314171f%27/%3E%3Cpath d=%27M9 17l4 4 10-10%27 stroke=%27%23fff%27 stroke-width=%273.5%27 fill=%27none%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
+<link rel="canonical" href="https://shjsjsjdshsnnd.github.io/shopify-csv-checker/">
+<meta property="og:title" content="Free Shopify Product CSV Checker">
+<meta property="og:description" content="Find Shopify product import errors before you upload. Runs in your browser; your file is not uploaded.">
+<meta property="og:type" content="website">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Shopify Product CSV Checker","applicationCategory":"BusinessApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Checks a Shopify product CSV for common import problems in the browser."}
+</script>
+<style>
+:root{--ink:#14171f;--muted:#5b6270;--line:#e3e6eb;--bg:#f7f8fa;--card:#fff;--accent:#1f5eff;--err:#c62a2a;--errbg:#fdeeee;--warn:#9a6400;--warnbg:#fff6e5;--ok:#11794a;--okbg:#e8f6ef;--r:10px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:16px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:var(--accent)}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+header{padding:40px 0 8px}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.15;margin:0 0 12px;letter-spacing:-.02em}
+.lede{font-size:18px;color:var(--muted);margin:0;max-width:640px}
+.trust{display:flex;flex-wrap:wrap;gap:8px 18px;margin:18px 0 0;padding:0;list-style:none;font-size:14px;color:var(--muted)}
+.trust li::before{content:"✓ ";color:var(--ok);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#drop{margin:28px 0 12px;background:var(--card);border:2px dashed #b9c0cc;border-radius:14px;padding:36px 20px;text-align:center;cursor:pointer;transition:border-color .15s,background .15s}
+#drop:hover,#drop:focus-visible{border-color:var(--accent);outline:none}
+#drop.over{border-color:var(--accent);background:#f1f5ff}
+#drop strong{display:block;font-size:19px;margin-bottom:4px}
+#drop span{color:var(--muted);font-size:14px}
+.btn{display:inline-block;font:inherit;font-weight:600;border-radius:8px;padding:11px 18px;border:1px solid var(--ink);background:var(--ink);color:#fff;text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border-color:#c5cad3}
+.btn:focus-visible{outline:3px solid #9db6ff;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.small{font-size:14px;color:var(--muted)}
+#out{margin:24px 0}
+.summary{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.stat b{display:block;font-size:26px;line-height:1.1}
+.stat span{font-size:13px;color:var(--muted)}
+.stat.err b{color:var(--err)} .stat.warn b{color:var(--warn)} .stat.ok b{color:var(--ok)}
+.verdict{margin:16px 0 0;padding:14px 16px;border-radius:var(--r);font-weight:600}
+.verdict.err{background:var(--errbg);color:var(--err)} .verdict.warn{background:var(--warnbg);color:var(--warn)} .verdict.ok{background:var(--okbg);color:var(--ok)}
+details.p{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--warn);border-radius:var(--r);margin:10px 0;padding:0}
+details.p.error{border-left-color:var(--err)}
+details.p summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;gap:12px;align-items:baseline}
+details.p summary::-webkit-details-marker{display:none}
+details.p summary::after{content:"+";margin-left:auto;color:var(--muted);font-weight:700}
+details.p[open] summary::after{content:"–"}
+.tag{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:2px 7px;border-radius:5px;white-space:nowrap}
+.tag.error{background:var(--errbg);color:var(--err)} .tag.warning{background:var(--warnbg);color:var(--warn)}
+.count{color:var(--muted);font-size:14px;white-space:nowrap}
+.body{padding:0 16px 16px 16px;border-top:1px solid var(--line)}
+.body h3{margin:14px 0 4px;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.body p{margin:0}
+.ex{font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--bg);border-radius:6px;padding:8px 10px;margin:6px 0 0;overflow-x:auto;white-space:pre}
+.cta{margin:26px 0;background:var(--ink);color:#fff;border-radius:14px;padding:24px}
+.cta h3{margin:0 0 6px;font-size:21px}
+.cta p{margin:0 0 16px;color:#cfd4dc}
+.cta .btn{background:#fff;color:var(--ink);border-color:#fff}
+section{margin:44px 0}
+h2{font-size:24px;letter-spacing:-.01em;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.card h3{font-size:16px;margin:0 0 4px}
+.card p{margin:0;font-size:15px;color:var(--muted)}
+.faq dt{font-weight:600;margin-top:14px}
+.faq dd{margin:4px 0 0;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:14px;color:var(--muted)}
+.hidden{display:none}
+.spin{display:inline-block;width:16px;height:16px;border:2px solid #c5cad3;border-top-color:var(--accent);border-radius:50%;animation:s 1s linear infinite;vertical-align:-3px;margin-right:8px}
+@keyframes s{to{transform:rotate(360deg)}}
+@media (max-width:520px){header{padding-top:26px}.lede{font-size:16px}#drop{padding:26px 14px}details.p summary{flex-wrap:wrap}.cta{padding:20px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <p class="eyebrow">Free tool</p>
+  <h1>Shopify product CSV checker</h1>
+  <p class="lede">Find the problems that make Shopify reject a product import, or import it with wrong prices and garbled text. Each problem comes with the row numbers and how to fix it.</p>
+  <ul class="trust"><li>Runs in your browser: the file is not uploaded</li><li>No sign-up</li><li>New and old Shopify column names</li></ul>
+</header>
+
+<main>
+  <div id="drop" role="button" tabindex="0" aria-describedby="drophint">
+    <strong>Choose or drop your product CSV</strong>
+    <span id="drophint">Click here, or drag the file onto this box (.csv)</span>
+    <input id="file" type="file" accept=".csv,.txt,text/csv" class="hidden">
+  </div>
+  <div class="row"><button class="btn ghost" id="sample" type="button">Try it with a sample file</button><span class="small">The sample has typical problems from supplier spreadsheets.</span></div>
+
+  <div id="out" aria-live="polite"></div>
+
+  <section>
+    <h2>What it checks</h2>
+    <div class="grid">
+      <div class="card"><h3>File format</h3><p>UTF-8 encoding, comma separators, rows that spill into extra columns, duplicate columns.</p></div>
+      <div class="card"><h3>Text damage</h3><p>Garbled accents such as "CafÃ©" from saving in the wrong encoding.</p></div>
+      <div class="card"><h3>Prices</h3><p>Currency signs, decimal commas, and values like "1,299" that could mean two things.</p></div>
+      <div class="card"><h3>Products and variants</h3><p>Empty or invalid handles, duplicate variants, several variants without options ("Default Title already exists").</p></div>
+      <div class="card"><h3>Excel damage</h3><p>Barcodes turned into 1.23457E+11, which loses digits for good.</p></div>
+      <div class="card"><h3>Values</h3><p>Yes/no columns, Status, stock quantities, weights with units, image links.</p></div>
+    </div>
+  </section>
+
+  <section class="faq">
+    <h2>Questions</h2>
+    <dl>
+      <dt>Is my file uploaded?</dt>
+      <dd>No. The check runs in this page with JavaScript, on your computer; the file, its name and its contents never leave your browser. If anonymous visit counting is switched on, it uses no cookies and records only how big a checked file was (a range such as 50-499 rows) and which kinds of problem were found.</dd>
+      <dt>Does it fix the file?</dt>
+      <dd>This page only finds and explains problems, so you can fix them by hand. If you'd rather not, the paid Shopify Product CSV Cleaner on Apify fixes what can be fixed safely, lists every change, and never guesses a value that could mean two things.</dd>
+      <dt>Which files work?</dt>
+      <dd>Shopify product exports and supplier sheets with Shopify's column names, saved as CSV. In Excel use File &gt; Save As &gt; "CSV UTF-8 (Comma delimited)".</dd>
+      <dt>Is a file with no problems guaranteed to import?</dt>
+      <dd>No. The checks cover the most common causes of failed or wrong imports, not every rule Shopify applies.</dd>
+    </dl>
+  </section>
+</main>
+
+<footer><a href="guide.html">Guide: Shopify product CSV import errors, causes and fixes</a><br>An independent tool, not made by or affiliated with Shopify. Shopify is a trademark of Shopify Inc.</footer>
+</div>
+
+<script src="checks.js"></script>
+<script>
+(function(){
+'use strict';
+var ACTOR_URL = 'https://apify.com/predictable_foothold/shopify-product-csv-cleaner';
+// Analytics: off until the owner sets up a free GoatCounter site and fills in its code. Sends only page views and
+// counts (rows bucket, problem ids); never file names or contents. See README.md.
+var GOATCOUNTER = '';
+function track(path, title){
+  if (!GOATCOUNTER || !window.goatcounter || !window.goatcounter.count) return;
+  try { window.goatcounter.count({path: path, title: title || path, event: true}); } catch (e) {}
+}
+if (GOATCOUNTER) {
+  var g = document.createElement('script'); g.async = true; g.src = 'https://gc.zgo.at/count.js';
+  g.setAttribute('data-goatcounter', 'https://' + GOATCOUNTER + '.goatcounter.com/count'); document.head.appendChild(g);
+}
+var SAMPLE = 'Handle;Title;Variant Price;Variant Barcode;Published;Status;Variant Inventory Qty;Variant Grams;Image Src;Option1 Name;Option1 Value\n' +
+  'Ceramic Mug;CafÃ© ceramic mug;$12;1.23457E+11;yes;Active;10.0;0.35 kg;https://example.com/mug-1.jpg https://example.com/mug-2.jpg;Colour;White\n' +
+  'Ceramic Mug;;"1,299";4006381333931;;;5;350;;Colour;White\n' +
+  ';Linen tote bag;8,50;;true;active;20;180;tote.jpg;;\n' +
+  'linen-tote;;9.00;;;;20;180;;;\n';
+var drop = document.getElementById('drop'), input = document.getElementById('file'), out = document.getElementById('out');
+function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function bucket(n){ return n < 50 ? '<50' : n < 500 ? '50-499' : n < 5000 ? '500-4999' : '5000+'; }
+function render(name, r){
+  var errs = r.problems.filter(function(p){ return p.sev === 'error'; });
+  var warns = r.problems.filter(function(p){ return p.sev === 'warning'; });
+  var h = '<h2 class="sr">Results</h2><div class="summary">' +
+    '<div class="stat"><b>' + r.rows.toLocaleString() + '</b><span>rows in ' + esc(name) + '</span></div>' +
+    '<div class="stat ' + (r.errors ? 'err' : 'ok') + '"><b>' + r.errors.toLocaleString() + '</b><span>errors</span></div>' +
+    '<div class="stat ' + (r.warnings ? 'warn' : 'ok') + '"><b>' + r.warnings.toLocaleString() + '</b><span>warnings</span></div>' +
+    '<div class="stat"><b>' + esc(r.separator) + '</b><span>separator · ' + esc(r.encoding) + '</span></div></div>';
+  if (!r.problems.length) h += '<p class="verdict ok">No problems found by these checks. Import a few products first to be safe.</p>';
+  else if (r.problems.some(function(p){ return p.id === 'not_products'; })) h += '<p class="verdict err">This file can\'t be checked as a Shopify product file.</p>';
+  else if (errs.length) h += '<p class="verdict err">Shopify will probably reject this file or import wrong values. Fix the errors first.</p>';
+  else h += '<p class="verdict warn">Shopify will probably accept this file, but some values may not import as you expect.</p>';
+  errs.concat(warns).forEach(function(p, i){
+    var ex = p.examples && p.examples.length ? '<h3>Where</h3>' + p.examples.map(function(e){ return '<div class="ex">line ' + e.line + (e.value ? ':  ' + esc(e.value) : '') + '</div>'; }).join('') + (p.count > p.examples.length ? '<p class="small">and ' + (p.count - p.examples.length).toLocaleString() + ' more</p>' : '') : '';
+    h += '<details class="p ' + p.sev + '"' + (i < 2 ? ' open' : '') + '><summary><span class="tag ' + p.sev + '">' + p.sev + '</span><span>' + esc(p.title) + '</span><span class="count">' + p.count.toLocaleString() + '×</span></summary>' +
+      '<div class="body"><h3>Why it matters</h3><p>' + esc(p.why) + '</p><h3>How to fix it by hand</h3><p>' + esc(p.fix) + '</p>' + ex +
+      '<h3>What the Cleaner does</h3><p>' + esc(p.cleaner) + '</p></div></details>';
+  });
+  if (r.problems.length && !r.problems.some(function(p){ return p.id === 'not_products'; })) {
+    var fixN = r.problems.filter(function(p){ return p.fixable; }).reduce(function(a, p){ return a + p.count; }, 0);
+    var restN = r.errors + r.warnings - fixN;
+    h += '<div class="cta"><h3>' + (fixN ? 'The Cleaner can fix ' + fixN.toLocaleString() + ' of these automatically' : 'These need your decision') + '</h3>' +
+      '<p>' + (fixN ? 'The Shopify Product CSV Cleaner fixes what can be fixed safely, keeps your columns and lists every change. ' : '') +
+      (restN > 0 ? 'The other ' + restN.toLocaleString() + ' need a decision from you, and the report lists them with row numbers. ' : '') +
+      '$0.50 per file on Apify; a free demo run shows the report first.</p>' +
+      '<a class="btn" id="cta" href="' + ACTOR_URL + '?utm_source=csv-checker&utm_medium=web&utm_campaign=launch">Open the Cleaner on Apify</a></div>';
+  }
+  out.innerHTML = h;
+  var c = document.getElementById('cta');
+  if (c) c.addEventListener('click', function(){ track('cta-apify', 'Clicked through to Apify'); });
+  out.scrollIntoView({behavior: 'smooth', block: 'start'});
+}
+function run(name, bytesOrText, size){
+  out.innerHTML = '<p class="small"><span class="spin"></span>Checking…</p>';
+  setTimeout(function(){
+    var r;
+    try { r = CsvCheck.check(bytesOrText, size); }
+    catch (e) { out.innerHTML = '<p class="verdict err">The file could not be read: ' + esc(e.message) + '</p>'; return; }
+    render(name, r);
+    track('check/' + (name === 'sample.csv' ? 'sample' : 'file') + '/' + bucket(r.rows), 'Checked a file');
+    r.problems.forEach(function(p){ track('problem/' + p.id, p.title); });
+  }, 30);
+}
+function handle(file){
+  if (!file) return;
+  if (file.size > 200 * 1024 * 1024) { out.innerHTML = '<p class="verdict err">This file is larger than 200 MB. Split it first.</p>'; return; }
+  file.arrayBuffer().then(function(buf){ run(file.name, new Uint8Array(buf), file.size); });
+}
+drop.addEventListener('click', function(){ input.click(); });
+drop.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); input.click(); } });
+input.addEventListener('change', function(){ handle(input.files[0]); input.value = ''; });
+['dragenter','dragover'].forEach(function(t){ drop.addEventListener(t, function(e){ e.preventDefault(); drop.classList.add('over'); }); });
+['dragleave','drop'].forEach(function(t){ drop.addEventListener(t, function(e){ e.preventDefault(); drop.classList.remove('over'); }); });
+drop.addEventListener('drop', function(e){ handle(e.dataTransfer.files[0]); });
+document.getElementById('sample').addEventListener('click', function(){ run('sample.csv', SAMPLE, SAMPLE.length); });
+})();
+</script>
+</body>
+</html>

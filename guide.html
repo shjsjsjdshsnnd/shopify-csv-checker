@@ -1,0 +1,115 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shopify product CSV import errors: causes and fixes</title>
+<meta name="description" content="Why Shopify rejects or garbles a product CSV import, and how to fix each cause: encoding, semicolons, prices, handles, duplicate variants, Default Title already exists, Excel-damaged barcodes.">
+<link rel="canonical" href="https://shjsjsjdshsnnd.github.io/shopify-csv-checker/guide.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%2314171f%27/%3E%3Cpath d=%27M9 17l4 4 10-10%27 stroke=%27%23fff%27 stroke-width=%273.5%27 fill=%27none%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
+<style>
+:root{--ink:#14171f;--muted:#5b6270;--line:#e3e6eb;--bg:#f7f8fa;--card:#fff;--accent:#1f5eff;--err:#c62a2a;--errbg:#fdeeee;--warn:#9a6400;--warnbg:#fff6e5;--ok:#11794a;--okbg:#e8f6ef;--r:10px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:16px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:var(--accent)}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+header{padding:40px 0 8px}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.15;margin:0 0 12px;letter-spacing:-.02em}
+.lede{font-size:18px;color:var(--muted);margin:0;max-width:640px}
+.trust{display:flex;flex-wrap:wrap;gap:8px 18px;margin:18px 0 0;padding:0;list-style:none;font-size:14px;color:var(--muted)}
+.trust li::before{content:"✓ ";color:var(--ok);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#drop{margin:28px 0 12px;background:var(--card);border:2px dashed #b9c0cc;border-radius:14px;padding:36px 20px;text-align:center;cursor:pointer;transition:border-color .15s,background .15s}
+#drop:hover,#drop:focus-visible{border-color:var(--accent);outline:none}
+#drop.over{border-color:var(--accent);background:#f1f5ff}
+#drop strong{display:block;font-size:19px;margin-bottom:4px}
+#drop span{color:var(--muted);font-size:14px}
+.btn{display:inline-block;font:inherit;font-weight:600;border-radius:8px;padding:11px 18px;border:1px solid var(--ink);background:var(--ink);color:#fff;text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border-color:#c5cad3}
+.btn:focus-visible{outline:3px solid #9db6ff;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.small{font-size:14px;color:var(--muted)}
+#out{margin:24px 0}
+.summary{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.stat b{display:block;font-size:26px;line-height:1.1}
+.stat span{font-size:13px;color:var(--muted)}
+.stat.err b{color:var(--err)} .stat.warn b{color:var(--warn)} .stat.ok b{color:var(--ok)}
+.verdict{margin:16px 0 0;padding:14px 16px;border-radius:var(--r);font-weight:600}
+.verdict.err{background:var(--errbg);color:var(--err)} .verdict.warn{background:var(--warnbg);color:var(--warn)} .verdict.ok{background:var(--okbg);color:var(--ok)}
+details.p{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--warn);border-radius:var(--r);margin:10px 0;padding:0}
+details.p.error{border-left-color:var(--err)}
+details.p summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;gap:12px;align-items:baseline}
+details.p summary::-webkit-details-marker{display:none}
+details.p summary::after{content:"+";margin-left:auto;color:var(--muted);font-weight:700}
+details.p[open] summary::after{content:"–"}
+.tag{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:2px 7px;border-radius:5px;white-space:nowrap}
+.tag.error{background:var(--errbg);color:var(--err)} .tag.warning{background:var(--warnbg);color:var(--warn)}
+.count{color:var(--muted);font-size:14px;white-space:nowrap}
+.body{padding:0 16px 16px 16px;border-top:1px solid var(--line)}
+.body h3{margin:14px 0 4px;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.body p{margin:0}
+.ex{font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--bg);border-radius:6px;padding:8px 10px;margin:6px 0 0;overflow-x:auto;white-space:pre}
+.cta{margin:26px 0;background:var(--ink);color:#fff;border-radius:14px;padding:24px}
+.cta h3{margin:0 0 6px;font-size:21px}
+.cta p{margin:0 0 16px;color:#cfd4dc}
+.cta .btn{background:#fff;color:var(--ink);border-color:#fff}
+section{margin:44px 0}
+h2{font-size:24px;letter-spacing:-.01em;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.card h3{font-size:16px;margin:0 0 4px}
+.card p{margin:0;font-size:16px;color:var(--ink)}
+.faq dt{font-weight:600;margin-top:14px}
+.faq dd{margin:4px 0 0;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:14px;color:var(--muted)}
+.hidden{display:none}
+.spin{display:inline-block;width:16px;height:16px;border:2px solid #c5cad3;border-top-color:var(--accent);border-radius:50%;animation:s 1s linear infinite;vertical-align:-3px;margin-right:8px}
+@keyframes s{to{transform:rotate(360deg)}}
+@media (max-width:520px){header{padding-top:26px}.lede{font-size:16px}#drop{padding:26px 14px}details.p summary{flex-wrap:wrap}.cta{padding:20px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body><div class="wrap">
+<header><p class="eyebrow">Guide</p><h1>Shopify product CSV import errors: causes and fixes</h1>
+<p class="lede">The most common reasons a product CSV fails to import, or imports with wrong prices, broken variants or garbled text, and how to fix each one by hand.</p>
+<p style="margin-top:18px"><a class="btn" href="./">Check your file for these problems (free)</a></p></header>
+<main><section><h2>Contents</h2><ul><li><a href="#not_utf8">The file is not saved as UTF-8</a></li><li><a href="#mojibake">Garbled letters such as &quot;CafÃ©&quot;</a></li><li><a href="#separator">Columns are separated by semicolons or tabs</a></li><li><a href="#dup_column">The same column appears twice</a></li><li><a href="#long_row">Rows have more cells than the header</a></li><li><a href="#empty_handle">Rows without a handle</a></li><li><a href="#bad_handle">Handles with spaces, capitals or symbols</a></li><li><a href="#price_format">Prices with currency signs or decimal commas</a></li><li><a href="#price_ambiguous">Prices that could mean two things</a></li><li><a href="#barcode_sci">Barcodes turned into scientific notation (1.23457E+11)</a></li><li><a href="#bool_value">Yes/no columns with values other than true or false</a></li><li><a href="#status_value">Unknown Status values</a></li><li><a href="#qty_value">Inventory quantities that are not whole numbers</a></li><li><a href="#grams_unit">Weights with units in the grams column</a></li><li><a href="#image_url">Image addresses that are not web links</a></li><li><a href="#image_list">Several image links in one cell</a></li><li><a href="#excel_error">Spreadsheet error cells such as #N/A</a></li><li><a href="#vimage_list">Several links in the Variant image column</a></li><li><a href="#dup_variant">The same variant appears twice</a></li><li><a href="#no_option">Several variants of one product without option values</a></li><li><a href="#too_big">The file is larger than 15 MB</a></li></ul></section><section id="not_utf8" class="card" style="margin:14px 0"><h3 style="font-size:19px">The file is not saved as UTF-8</h3>
+<p><strong>Why it happens.</strong> Shopify reads product files as UTF-8. Accented letters and symbols from other encodings arrive garbled.</p><p style="margin-top:8px"><strong>How to fix it.</strong> In Excel choose File &gt; Save As &gt; &quot;CSV UTF-8 (Comma delimited)&quot;. In Google Sheets, download as CSV (it is UTF-8).</p></section>
+<section id="mojibake" class="card" style="margin:14px 0"><h3 style="font-size:19px">Garbled letters such as &quot;CafÃ©&quot;</h3>
+<p><strong>Why it happens.</strong> The file was saved in one encoding and reopened in another, so letters like é became two symbols. Shopify imports them as they are.</p><p style="margin-top:8px"><strong>How to fix it.</strong> Go back to the original file and save it as CSV UTF-8, or replace the garbled letters by hand.</p></section>
+<section id="separator" class="card" style="margin:14px 0"><h3 style="font-size:19px">Columns are separated by semicolons or tabs</h3>
+<p><strong>Why it happens.</strong> Shopify expects commas. Excel in many European locales saves CSV files with semicolons.</p><p style="margin-top:8px"><strong>How to fix it.</strong> Save as &quot;CSV UTF-8 (Comma delimited)&quot;, or change the list separator in your system settings before saving.</p></section>
+<section id="dup_column" class="card" style="margin:14px 0"><h3 style="font-size:19px">The same column appears twice</h3>
+<p><strong>Why it happens.</strong> Shopify uses only one of the two columns, so the other column's values are lost.</p><p style="margin-top:8px"><strong>How to fix it.</strong> Delete or merge the duplicate column.</p></section>
+<section id="long_row" class="card" style="margin:14px 0"><h3 style="font-size:19px">Rows have more cells than the header</h3>
+<p><strong>Why it happens.</strong> Usually a comma inside an unquoted value. Values shift into the wrong columns.</p><p style="margin-top:8px"><strong>How to fix it.</strong> Put quotes around values that contain commas, or remove the stray commas.</p></section>
+<section id="empty_handle" class="card" style="margin:14px 0"><h3 style="font-size:19px">Rows without a handle</h3>
+<p><strong>Why it happens.</strong> Shopify uses the handle to group variants and images. Rows without one can become separate products or be skipped.</p><p style="margin-top:8px"><strong>How to fix it.</strong> Fill the handle: lowercase words joined by hyphens, the same on every row of one product.</p></section>
+<section id="bad_handle" class="card" style="margin:14px 0"><h3 style="font-size:19px">Handles with spaces, capitals or symbols</h3>
+<p><strong>Why it happens.</strong> Shopify changes such handles on import, so a later update file no longer matches and creates duplicates.</p><p style="margin-top:8px"><strong>How to fix it.</strong> Use only lowercase letters, digits and hyphens.</p></section>
+<section id="price_format" class="card" style="margin:14px 0"><h3 style="font-size:19px">Prices with currency signs or decimal commas</h3>
+<p><strong>Why it happens.</strong> Shopify needs plain numbers like 12.50. &quot;$12&quot; or &quot;12,50&quot; fails or imports as the wrong price.</p><p style="margin-top:8px"><strong>How to fix it.</strong> Remove currency signs and thousands separators, and use a dot for decimals.</p></section>
+<section id="price_ambiguous" class="card" style="margin:14px 0"><h3 style="font-size:19px">Prices that could mean two things</h3>
+<p><strong>Why it happens.</strong> &quot;1,299&quot; is 1299 in the US but 1.299 in much of Europe. A wrong guess changes the price by a factor of 1,000.</p><p style="margin-top:8px"><strong>How to fix it.</strong> Check these prices against the source and write them as 1299.00 or 1.30.</p></section>
+<section id="barcode_sci" class="card" style="margin:14px 0"><h3 style="font-size:19px">Barcodes turned into scientific notation (1.23457E+11)</h3>
+<p><strong>Why it happens.</strong> Excel converted long numbers and dropped digits. The barcode is wrong and cannot be recovered from this file.</p><p style="margin-top:8px"><strong>How to fix it.</strong> Re-export from the source, and format the column as Text before opening the file in Excel.</p></section>
+<section id="bool_value" class="card" style="margin:14px 0"><h3 style="font-size:19px">Yes/no columns with values other than true or false</h3>
+<p><strong>Why it happens.</strong> Shopify expects true or false in columns such as Published, Charge tax and Requires shipping.</p><p style="margin-top:8px"><strong>How to fix it.</strong> Replace yes/no, Y/N or 1/0 with true/false.</p></section>
+<section id="status_value" class="card" style="margin:14px 0"><h3 style="font-size:19px">Unknown Status values</h3>
+<p><strong>Why it happens.</strong> Status must be active, draft or archived.</p><p style="margin-top:8px"><strong>How to fix it.</strong> Use one of those three words.</p></section>
+<section id="qty_value" class="card" style="margin:14px 0"><h3 style="font-size:19px">Inventory quantities that are not whole numbers</h3>
+<p><strong>Why it happens.</strong> Shopify stores stock as whole numbers. Values like 10.0 or 1,000 may fail.</p><p style="margin-top:8px"><strong>How to fix it.</strong> Write plain whole numbers: 10, 1000.</p></section>
+<section id="grams_unit" class="card" style="margin:14px 0"><h3 style="font-size:19px">Weights with units in the grams column</h3>
+<p><strong>Why it happens.</strong> The grams column takes a number only. &quot;0.2 kg&quot; fails.</p><p style="margin-top:8px"><strong>How to fix it.</strong> Convert to grams: 0.2 kg is 200.</p></section>
+<section id="image_url" class="card" style="margin:14px 0"><h3 style="font-size:19px">Image addresses that are not web links</h3>
+<p><strong>Why it happens.</strong> Shopify downloads images from public https:// links. File names or local paths are skipped.</p><p style="margin-top:8px"><strong>How to fix it.</strong> Upload the images somewhere public (for example Shopify Files) and paste the https:// links.</p></section>
+<section id="image_list" class="card" style="margin:14px 0"><h3 style="font-size:19px">Several image links in one cell</h3>
+<p><strong>Why it happens.</strong> Shopify takes one image link per cell. A list of links in one cell imports no image at all.</p><p style="margin-top:8px"><strong>How to fix it.</strong> Put each extra image on its own row with the same handle, and number them in Image position.</p></section>
+<section id="excel_error" class="card" style="margin:14px 0"><h3 style="font-size:19px">Spreadsheet error cells such as #N/A</h3>
+<p><strong>Why it happens.</strong> A formula that failed in Excel leaves text like #N/A, #VALUE! or ##### in the cell, and Shopify imports that text as the value.</p><p style="margin-top:8px"><strong>How to fix it.</strong> Fix the formula in the spreadsheet, or paste the real values, then export again.</p></section>
+<section id="vimage_list" class="card" style="margin:14px 0"><h3 style="font-size:19px">Several links in the Variant image column</h3>
+<p><strong>Why it happens.</strong> A variant has exactly one image, so a list of links in that cell imports no variant image.</p><p style="margin-top:8px"><strong>How to fix it.</strong> Keep one link per variant row; put other images in the Product image URL column on rows of their own.</p></section>
+<section id="dup_variant" class="card" style="margin:14px 0"><h3 style="font-size:19px">The same variant appears twice</h3>
+<p><strong>Why it happens.</strong> Two rows with the same handle and the same option values make Shopify reject the product (&quot;already exists&quot;).</p><p style="margin-top:8px"><strong>How to fix it.</strong> Delete the duplicate row, or give the variants different option values.</p></section>
+<section id="no_option" class="card" style="margin:14px 0"><h3 style="font-size:19px">Several variants of one product without option values</h3>
+<p><strong>Why it happens.</strong> Shopify names a variant without options &quot;Default Title&quot;. A second one triggers &quot;The variant Default Title already exists&quot;.</p><p style="margin-top:8px"><strong>How to fix it.</strong> Give each variant an option, for example Option1 name &quot;Size&quot; and values &quot;S&quot;, &quot;M&quot;, &quot;L&quot;.</p></section>
+<section id="too_big" class="card" style="margin:14px 0"><h3 style="font-size:19px">The file is larger than 15 MB</h3>
+<p><strong>Why it happens.</strong> Shopify accepts product CSV files up to 15 MB.</p><p style="margin-top:8px"><strong>How to fix it.</strong> Split the file into parts, keeping every row of one product in the same part.</p></section>
+<section class="card"><h3>Before you import</h3><p>Keep a copy of your current product export. Import a small test file of a few products first, then the full file.</p></section></main>
+<footer>An independent guide, not made by or affiliated with Shopify. Shopify is a trademark of Shopify Inc.</footer></div></body></html>
