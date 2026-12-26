@@ -190,7 +190,7 @@ function run(name, bytesOrText, size){
     catch (e) { out.innerHTML = '<p class="verdict err">The file could not be read: ' + esc(e.message) + '</p>'; return; }
     render(name, r);
     track('check/' + (name === 'sample.csv' ? 'sample' : 'file') + '/' + bucket(r.rows), 'Checked a file');
-    r.problems.forEach(function(p){ track('problem/' + p.id, p.title); });
+    r.problems.forEach(function(p, i){ setTimeout(function(){ track('problem/' + p.id, p.title); }, 1200 * (i + 1)); });  // spaced: GoatCounter refuses bursts (HTTP 429)
   }, 30);
 }
 function handle(file){
