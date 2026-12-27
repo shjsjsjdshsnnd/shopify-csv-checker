@@ -112,7 +112,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:14px;color
     <h2>Questions</h2>
     <dl>
       <dt>Is my file uploaded?</dt>
-      <dd>No. The check runs in this page with JavaScript, on your computer; the file, its name and its contents never leave your browser. The page counts visits anonymously with GoatCounter, without cookies: only page views and the site a visitor came from. Nothing about your file is sent.</dd>
+      <dd>No. The check runs in this page with JavaScript, on your computer; the file, its name and its contents never leave your browser. The page counts visits anonymously with GoatCounter, without cookies: page views, the site a visitor came from, that a check was finished, and clicks from here to the Cleaner. Nothing about your file or its result is sent.</dd>
       <dt>Does it fix the file?</dt>
       <dd>This page only finds and explains problems, so you can fix them by hand. If you'd rather not, the paid Shopify Product CSV Cleaner on Apify fixes what can be fixed safely, lists every change, and never guesses a value that could mean two things.</dd>
       <dt>Which files work?</dt>
@@ -127,11 +127,12 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:14px;color
 </div>
 
 <script src="checks.js"></script>
+<script src="events.js"></script>
 <script>
 (function(){
 'use strict';
 var ACTOR_URL = 'https://apify.com/predictable_foothold/shopify-product-csv-cleaner';
-// Analytics: GoatCounter site 'hawxley' (no cookies). Sends only page views and referrers; nothing about
+// Analytics: GoatCounter site 'hawxley' (no cookies). Sends page views, referrers and the steps in events.js; nothing about
 // the checked file. See README.md.
 var GOATCOUNTER = 'hawxley';
 if (GOATCOUNTER) {
@@ -183,6 +184,7 @@ function run(name, bytesOrText, size){
     try { r = CsvCheck.check(bytesOrText, size); }
     catch (e) { out.innerHTML = '<p class="verdict err">The file could not be read: ' + esc(e.message) + '</p>'; return; }
     render(name, r);
+    if (window.csvStep) csvStep(bytesOrText === SAMPLE ? 'check-sample' : 'check-finished');
   }, 30);
 }
 function handle(file){

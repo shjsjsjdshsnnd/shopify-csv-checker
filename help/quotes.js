@@ -88,6 +88,7 @@
     const next = el('p'); const a = el('a', bad ? 'When these are fixed, check prices, handles and variants too' : 'Now check prices, handles, variants and images', 'btn ghost');
     a.href = '../'; next.append(a); out.append(next); out.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
+  const step = name => { if (root.csvStep) root.csvStep(name); };     // events.js: a fixed name, nothing about the file
   function read(file) {
     if (!file) return;
     file.arrayBuffer().then(b => {
@@ -95,7 +96,7 @@
       if (u[0] === 0x50 && u[1] === 0x4B) { out.textContent = ''; out.append(el('p', 'This is an Excel workbook, not a CSV. Save it as "CSV UTF-8 (Comma delimited)" and choose that file.', 'verdict err')); return; }
       if (u[0] === 0xFF && u[1] === 0xFE) t = new TextDecoder('utf-16le').decode(u);
       else try { t = new TextDecoder('utf-8', { fatal: true }).decode(u); } catch (e) { t = new TextDecoder('windows-1252').decode(u); }
-      show(file.name, t);
+      show(file.name, t); step('finder-finished');
     });
   }
   box.addEventListener('click', e => { if (e.target.id !== 'qsample') input.click(); });
@@ -104,6 +105,6 @@
   box.addEventListener('dragleave', () => box.classList.remove('over'));
   box.addEventListener('drop', e => { e.preventDefault(); box.classList.remove('over'); read(e.dataTransfer.files[0]); });
   input.addEventListener('change', () => { read(input.files[0]); input.value = ''; });
-  document.getElementById('qsample').addEventListener('click', () => show('the sample file',
-    'Handle,Title,Variant Price\ntv-stand,24" TV stand,99.00\nblue-mug,"Blue mug" large,12.00\ncup,"Cup",3.00\r\nplate,Plate,5.00\n'));
+  document.getElementById('qsample').addEventListener('click', () => { show('the sample file',
+    'Handle,Title,Variant Price\ntv-stand,24" TV stand,99.00\nblue-mug,"Blue mug" large,12.00\ncup,"Cup",3.00\r\nplate,Plate,5.00\n'); step('finder-sample'); });
 })(this);
