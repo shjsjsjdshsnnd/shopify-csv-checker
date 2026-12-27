@@ -1,0 +1,85 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shopify CSV error &quot;Missing headers: Title&quot; and its fixes</title>
+<meta name="description" content="Shopify says &quot;Missing headers: Title&quot; but your CSV has a Title column? Usually it is semicolons, a renamed column or extra rows above the header. How to fix each.">
+<link rel="canonical" href="https://shjsjsjdshsnnd.github.io/shopify-csv-checker/help/missing-headers-title.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%2314171f%27/%3E%3Cpath d=%27M9 17l4 4 10-10%27 stroke=%27%23fff%27 stroke-width=%273.5%27 fill=%27none%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
+<style>
+:root{--ink:#14171f;--muted:#5b6270;--line:#e3e6eb;--bg:#f7f8fa;--card:#fff;--accent:#1f5eff;--err:#c62a2a;--errbg:#fdeeee;--warn:#9a6400;--warnbg:#fff6e5;--ok:#11794a;--okbg:#e8f6ef;--r:10px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:16px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:var(--accent)}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+header{padding:40px 0 8px}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.15;margin:0 0 12px;letter-spacing:-.02em}
+.lede{font-size:18px;color:var(--muted);margin:0;max-width:640px}
+.trust{display:flex;flex-wrap:wrap;gap:8px 18px;margin:18px 0 0;padding:0;list-style:none;font-size:14px;color:var(--muted)}
+.trust li::before{content:"✓ ";color:var(--ok);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#drop{margin:28px 0 12px;background:var(--card);border:2px dashed #b9c0cc;border-radius:14px;padding:36px 20px;text-align:center;cursor:pointer;transition:border-color .15s,background .15s}
+#drop:hover,#drop:focus-visible{border-color:var(--accent);outline:none}
+#drop.over{border-color:var(--accent);background:#f1f5ff}
+#drop strong{display:block;font-size:19px;margin-bottom:4px}
+#drop span{color:var(--muted);font-size:14px}
+.btn{display:inline-block;font:inherit;font-weight:600;border-radius:8px;padding:11px 18px;border:1px solid var(--ink);background:var(--ink);color:#fff;text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border-color:#c5cad3}
+.btn:focus-visible{outline:3px solid #9db6ff;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.small{font-size:14px;color:var(--muted)}
+#out{margin:24px 0}
+.summary{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.stat b{display:block;font-size:26px;line-height:1.1}
+.stat span{font-size:13px;color:var(--muted)}
+.stat.err b{color:var(--err)} .stat.warn b{color:var(--warn)} .stat.ok b{color:var(--ok)}
+.verdict{margin:16px 0 0;padding:14px 16px;border-radius:var(--r);font-weight:600}
+.verdict.err{background:var(--errbg);color:var(--err)} .verdict.warn{background:var(--warnbg);color:var(--warn)} .verdict.ok{background:var(--okbg);color:var(--ok)}
+details.p{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--warn);border-radius:var(--r);margin:10px 0;padding:0}
+details.p.error{border-left-color:var(--err)}
+details.p summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;gap:12px;align-items:baseline}
+details.p summary::-webkit-details-marker{display:none}
+details.p summary::after{content:"+";margin-left:auto;color:var(--muted);font-weight:700}
+details.p[open] summary::after{content:"–"}
+.tag{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:2px 7px;border-radius:5px;white-space:nowrap}
+.tag.error{background:var(--errbg);color:var(--err)} .tag.warning{background:var(--warnbg);color:var(--warn)}
+.count{color:var(--muted);font-size:14px;white-space:nowrap}
+.body{padding:0 16px 16px 16px;border-top:1px solid var(--line)}
+.body h3{margin:14px 0 4px;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.body p{margin:0}
+.ex{font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--bg);border-radius:6px;padding:8px 10px;margin:6px 0 0;overflow-x:auto;white-space:pre}
+.cta{margin:26px 0;background:var(--ink);color:#fff;border-radius:14px;padding:24px}
+.cta h3{margin:0 0 6px;font-size:21px}
+.cta p{margin:0 0 16px;color:#cfd4dc}
+.cta .btn{background:#fff;color:var(--ink);border-color:#fff}
+section{margin:44px 0}
+h2{font-size:24px;letter-spacing:-.01em;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.card h3{font-size:16px;margin:0 0 4px}
+.card p{margin:0;font-size:15px;color:var(--muted)}
+.faq dt{font-weight:600;margin-top:14px}
+.faq dd{margin:4px 0 0;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:14px;color:var(--muted)}
+.hidden{display:none}
+.spin{display:inline-block;width:16px;height:16px;border:2px solid #c5cad3;border-top-color:var(--accent);border-radius:50%;animation:s 1s linear infinite;vertical-align:-3px;margin-right:8px}
+@keyframes s{to{transform:rotate(360deg)}}
+@media (max-width:520px){header{padding-top:26px}.lede{font-size:16px}#drop{padding:26px 14px}details.p summary{flex-wrap:wrap}.cta{padding:20px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.msg{font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--errbg);color:var(--err);border-radius:8px;padding:10px 12px;margin:8px 0;overflow-wrap:anywhere}
+.cause p,.tip p{font-size:16px;color:var(--ink)} .cause p+p,.tip p+p{margin-top:8px} .cause{margin:12px 0}
+.ex.good{background:var(--okbg)} .ex.bad{background:var(--errbg)} .fault{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--err);border-radius:var(--r);padding:14px 16px;margin:10px 0} .fault p{margin:8px 0 0}
+#qtool{margin:20px 0 12px;background:var(--card);border:2px dashed #b9c0cc;border-radius:14px;padding:30px 20px;text-align:center;cursor:pointer} #qtool:hover,#qtool:focus-visible,#qtool.over{border-color:var(--accent);outline:none} #qtool strong{display:block;font-size:19px}
+ul.more{padding-left:20px} ul.more li{margin:6px 0}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "\"Missing headers: Title\" although the column is there", "description": "Shopify says \"Missing headers: Title\" but your CSV has a Title column? Usually it is semicolons, a renamed column or extra rows above the header. How to fix each.", "dateModified": "2026-12-27", "inLanguage": "en", "mainEntityOfPage": "https://shjsjsjdshsnnd.github.io/shopify-csv-checker/help/missing-headers-title.html"}</script>
+<script data-goatcounter="https://hawxley.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></head><body><div class="wrap">
+<header><p class="eyebrow">Shopify CSV error</p><h1>&quot;Missing headers: Title&quot; although the column is there</h1><div class="msg">CSV file invalid. Missing headers: Title</div><p class="lede">Shopify could not recognise the first line of the file. Most often the columns are separated by semicolons instead of commas, so the whole first line is read as one long column name.</p></header>
+<main>
+<p style="margin:20px 0"><a class="btn" href="../">Check your file for this (free, stays on your computer)</a></p>
+<section><h2>Why it happens and how to fix it</h2><div class="card cause"><h3>Semicolons instead of commas</h3><p>Excel saves CSV files with semicolons when your system uses a decimal comma. Open the file in a text editor: if the first line reads Handle;Title;Vendor, this is the cause.</p><p><strong>Fix:</strong> In Google Sheets, open the file and choose File &gt; Download &gt; Comma-separated values. For Excel, switch the region format of your computer to one with a decimal point, such as English (United States), before you save the CSV.</p></div><div class="card cause"><h3>A changed or translated column name</h3><p>Shopify needs its own column names. Titel, Product name or Name are not recognised.</p><p><strong>Fix:</strong> Copy the first line from a product export of your own store and keep it unchanged.</p></div><div class="card cause"><h3>Something above the header</h3><p>A sheet title or an empty row above the column names means that the first line is not the header.</p><p><strong>Fix:</strong> Delete everything above the line that starts with Handle or URL handle.</p></div></section>
+<section><h2>Example</h2><p class="small">This file has the problem:</p><div class="ex bad">Handle;Title;Variant Price
+mug;Blue mug;12.00</div><p class="small" style="margin-top:14px">Corrected:</p><div class="ex good">Handle,Title,Variant Price
+mug,Blue mug,12.00</div></section>
+<div class="cta"><h3>The Cleaner fixes this</h3><p>It detects semicolons and tabs and writes a comma-separated UTF-8 file with Shopify&#x27;s current column names. A file without any column it recognises as Title or Handle is refused, with the reason and without a charge.</p><p>The Shopify Product CSV Cleaner is our paid tool on Apify: US$0.50 per cleaned file, with a report of every change. It needs a download link to your file. The demo run on a sample file is free.</p><a class="btn" href="https://apify.com/predictable_foothold/shopify-product-csv-cleaner?utm_source=csv-help&amp;utm_medium=web&amp;utm_campaign=missing-headers-title">See the Cleaner on Apify</a></div>
+<section><h2>Other import problems</h2><ul class="more"><li><a href="barcode-sku-scientific-notation.html">Barcodes or SKUs turned into 1.23457E+12</a></li><li><a href="default-title-already-exists.html">&quot;Validation failed: The variant &#x27;Default Title&#x27; already exists&quot;</a></li><li><a href="illegal-quoting.html">&quot;Illegal quoting&quot; and &quot;Any value after quoted field isn&#x27;t allowed&quot;</a></li><li><a href="images-not-importing.html">Product images missing after a Shopify CSV import</a></li><li><a href="prices-100-times-too-high.html">Prices 100 times too high after a Shopify CSV import</a></li><li><a href="../guide.html">All product CSV import errors</a></li><li><a href="../">Free product CSV checker</a></li></ul></section>
+<section class="card"><h3>Before you import again</h3><p>Keep a copy of your current product export, and import two or three products first.</p></section></main>
+<footer>Last updated 2026-12-27. This page counts visits without cookies and sends nothing about your file. An independent guide, not made by or affiliated with Shopify. Shopify is a trademark of Shopify Inc.</footer></div></body></html>
