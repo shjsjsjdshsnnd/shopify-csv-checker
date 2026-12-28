@@ -113,7 +113,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:14px;color
     <h2>Questions</h2>
     <dl>
       <dt>Is my file uploaded?</dt>
-      <dd>No. The check runs in this page with JavaScript, on your computer; the file, its name and its contents never leave your browser. The page counts visits anonymously with GoatCounter, without cookies: page views, the site a visitor came from, that a check was finished, and clicks from here to the Cleaner. Nothing about your file or its result is sent.</dd>
+      <dd>No. The check runs in this page with JavaScript, on your computer; the file, its name and its contents never leave your browser. The page counts visits anonymously with GoatCounter, without cookies: page views, the site a visitor came from, that a check was finished, and clicks from here to the Cleaner or its download. Nothing about your file or its result is sent.</dd>
       <dt>Does it fix the file?</dt>
       <dd>This page only finds and explains problems, so you can fix them by hand. If you'd rather not, the paid Shopify Product CSV Cleaner on Apify fixes what can be fixed safely, lists every change, and never guesses a value that could mean two things.</dd>
       <dt>Which files work?</dt>
@@ -173,7 +173,7 @@ function render(name, r){
       '<p>' + (fixN ? 'The Shopify Product CSV Cleaner fixes what can be fixed safely, keeps your columns and lists every change. ' : '') +
       (restN > 0 ? 'The other ' + restN.toLocaleString() + ' need a decision from you, and the report lists them with row numbers. ' : '') +
       '$0.50 per file on Apify; a free demo run shows the report first.</p>' +
-      '<a class="btn" id="cta" href="' + ACTOR_URL + '?utm_source=csv-checker&utm_medium=web&utm_campaign=launch">Open the Cleaner on Apify</a></div>';
+      '<a class="btn" id="cta" href="' + ACTOR_URL + '?utm_source=csv-checker&utm_medium=web&utm_campaign=launch">Open the Cleaner on Apify</a><p style="margin:16px 0 0">Many files, or one you can\'t put online? <a style="color:#fff" href="https://payhip.com/b/QDyt3">Get the offline Cleaner, US$19 once</a>. You open it in your desktop browser (tested in Chromium), and the file stays on your computer.</p></div>';
   }
   out.innerHTML = h;
   out.scrollIntoView({behavior: 'smooth', block: 'start'});

@@ -1,0 +1,87 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shopify CSV: &quot;Inventory policy is not included in the list&quot;</title>
+<meta name="description" content="Shopify rejects a product CSV because of Status, inventory policy or fulfillment service? The exact words each column takes, with a corrected example to copy.">
+<link rel="canonical" href="https://shjsjsjdshsnnd.github.io/shopify-csv-checker/help/status-inventory-policy-fulfillment-service.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%2314171f%27/%3E%3Cpath d=%27M9 17l4 4 10-10%27 stroke=%27%23fff%27 stroke-width=%273.5%27 fill=%27none%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
+<style>
+:root{--ink:#14171f;--muted:#5b6270;--line:#e3e6eb;--bg:#f7f8fa;--card:#fff;--accent:#1f5eff;--err:#c62a2a;--errbg:#fdeeee;--warn:#9a6400;--warnbg:#fff6e5;--ok:#11794a;--okbg:#e8f6ef;--r:10px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:16px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:var(--accent)}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+header{padding:40px 0 8px}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.15;margin:0 0 12px;letter-spacing:-.02em}
+.lede{font-size:18px;color:var(--muted);margin:0;max-width:640px}
+.trust{display:flex;flex-wrap:wrap;gap:8px 18px;margin:18px 0 0;padding:0;list-style:none;font-size:14px;color:var(--muted)}
+.trust li::before{content:"✓ ";color:var(--ok);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#drop{margin:28px 0 12px;background:var(--card);border:2px dashed #b9c0cc;border-radius:14px;padding:36px 20px;text-align:center;cursor:pointer;transition:border-color .15s,background .15s}
+#drop:hover,#drop:focus-visible{border-color:var(--accent);outline:none}
+#drop.over{border-color:var(--accent);background:#f1f5ff}
+#drop strong{display:block;font-size:19px;margin-bottom:4px}
+#drop span{color:var(--muted);font-size:14px}
+.btn{display:inline-block;font:inherit;font-weight:600;border-radius:8px;padding:11px 18px;border:1px solid var(--ink);background:var(--ink);color:#fff;text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border-color:#c5cad3}
+.btn:focus-visible{outline:3px solid #9db6ff;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.small{font-size:14px;color:var(--muted)}
+#out{margin:24px 0}
+.summary{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.stat b{display:block;font-size:26px;line-height:1.1}
+.stat span{font-size:13px;color:var(--muted)}
+.stat.err b{color:var(--err)} .stat.warn b{color:var(--warn)} .stat.ok b{color:var(--ok)}
+.verdict{margin:16px 0 0;padding:14px 16px;border-radius:var(--r);font-weight:600}
+.verdict.err{background:var(--errbg);color:var(--err)} .verdict.warn{background:var(--warnbg);color:var(--warn)} .verdict.ok{background:var(--okbg);color:var(--ok)}
+details.p{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--warn);border-radius:var(--r);margin:10px 0;padding:0}
+details.p.error{border-left-color:var(--err)}
+details.p summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;gap:12px;align-items:baseline}
+details.p summary::-webkit-details-marker{display:none}
+details.p summary::after{content:"+";margin-left:auto;color:var(--muted);font-weight:700}
+details.p[open] summary::after{content:"–"}
+.tag{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:2px 7px;border-radius:5px;white-space:nowrap}
+.tag.error{background:var(--errbg);color:var(--err)} .tag.warning{background:var(--warnbg);color:var(--warn)}
+.count{color:var(--muted);font-size:14px;white-space:nowrap}
+.body{padding:0 16px 16px 16px;border-top:1px solid var(--line)}
+.body h3{margin:14px 0 4px;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.body p{margin:0}
+.ex{font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--bg);border-radius:6px;padding:8px 10px;margin:6px 0 0;overflow-x:auto;white-space:pre}
+.cta{margin:26px 0;background:var(--ink);color:#fff;border-radius:14px;padding:24px}
+.cta h3{margin:0 0 6px;font-size:21px}
+.cta p{margin:0 0 16px;color:#cfd4dc}
+.cta .btn{background:#fff;color:var(--ink);border-color:#fff}
+section{margin:44px 0}
+h2{font-size:24px;letter-spacing:-.01em;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.card h3{font-size:16px;margin:0 0 4px}
+.card p{margin:0;font-size:15px;color:var(--muted)}
+.faq dt{font-weight:600;margin-top:14px}
+.faq dd{margin:4px 0 0;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:14px;color:var(--muted)}
+.hidden{display:none}
+.spin{display:inline-block;width:16px;height:16px;border:2px solid #c5cad3;border-top-color:var(--accent);border-radius:50%;animation:s 1s linear infinite;vertical-align:-3px;margin-right:8px}
+@keyframes s{to{transform:rotate(360deg)}}
+@media (max-width:520px){header{padding-top:26px}.lede{font-size:16px}#drop{padding:26px 14px}details.p summary{flex-wrap:wrap}.cta{padding:20px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.msg{font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--errbg);color:var(--err);border-radius:8px;padding:10px 12px;margin:8px 0;overflow-wrap:anywhere}
+.cause p,.tip p{font-size:16px;color:var(--ink)} .cause p+p,.tip p+p{margin-top:8px} .cause{margin:12px 0}
+.ex.good{background:var(--okbg)} .ex.bad{background:var(--errbg)} .fault{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--err);border-radius:var(--r);padding:14px 16px;margin:10px 0} .fault p{margin:8px 0 0}
+#qtool{margin:20px 0 12px;background:var(--card);border:2px dashed #b9c0cc;border-radius:14px;padding:30px 20px;text-align:center;cursor:pointer} #qtool:hover,#qtool:focus-visible,#qtool.over{border-color:var(--accent);outline:none} #qtool strong{display:block;font-size:19px}
+ul.more{padding-left:20px} ul.more li{margin:6px 0}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Status, inventory policy or fulfillment service rejected", "description": "Shopify rejects a product CSV because of Status, inventory policy or fulfillment service? The exact words each column takes, with a corrected example to copy.", "dateModified": "2026-12-28", "inLanguage": "en", "mainEntityOfPage": "https://shjsjsjdshsnnd.github.io/shopify-csv-checker/help/status-inventory-policy-fulfillment-service.html"}</script>
+<script data-goatcounter="https://hawxley.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></head><body><div class="wrap">
+<header><p class="eyebrow">Shopify CSV error</p><h1>Status, inventory policy or fulfillment service rejected</h1><div class="msg">Inventory policy is not included in the list</div><div class="msg">Fulfillment service can&#x27;t be blank</div><div class="msg">Fulfillment service is not defined for your shop</div><p class="lede">These three columns take only certain words. Status is active, draft or archived. Inventory policy is deny or continue. Fulfillment service is manual, unless your shop has a service of its own. Write them in lowercase, without a space before or after.</p></header>
+<main>
+<p style="margin:20px 0"><a class="btn" href="../">Check your file for this (free, stays on your computer)</a></p>
+<section><h2>Why it happens and how to fix it</h2><div class="card cause"><h3>Another word in the Status column</h3><p>Words such as Published, Live or TRUE are not a status, and neither is a translation such as Aktiv. If the file has this column, the first row of every product needs a value in it.</p><p><strong>Fix:</strong> Filter the column in your spreadsheet. Write active for products that should be on sale, draft for products that should stay hidden, and archived for old ones. If the column is missing, Shopify imports the products as active.</p></div><div class="card cause"><h3>Yes, no or an empty cell as inventory policy</h3><p>The column is called Variant Inventory Policy in older files and Continue selling when out of stock in newer ones. The newer name sounds like a yes or no question, but the answer has to be deny or continue. The cell cannot be empty when the inventory tracker is shopify.</p><p><strong>Fix:</strong> Write deny if customers should not be able to buy at zero stock. Write continue if they may still order.</p></div><div class="card cause"><h3>The fulfillment service is empty</h3><p>When the inventory tracker is shopify, this cell needs a value on every variant row.</p><p><strong>Fix:</strong> Write manual if you or your staff send the orders.</p></div><div class="card cause"><h3>The fulfillment service belongs to another shop or app</h3><p>A file from another shop or from a supplier can name a service that your shop does not have.</p><p><strong>Fix:</strong> Replace the name with manual. If you do use a service of your own, set it up in Shopify first, then write its name in lowercase, with hyphens instead of spaces and without other special characters.</p></div></section>
+<section class="card tip"><h3>The word looks right but is still rejected</h3><p>Look for a space after the word, for example &quot;manual &quot;. You cannot see it in a spreadsheet. In Excel or Google Sheets, the formula =TRIM(A2) gives the text of cell A2 without it. Copy the results back as values.</p></section>
+<section><h2>Example</h2><p class="small">This file has the problem:</p><div class="ex bad">Handle,Title,Status,Variant Inventory Tracker,Variant Inventory Qty,Variant Inventory Policy,Variant Fulfillment Service,Variant Price
+mug,Blue mug,Published,shopify,5,no,,12.00</div><p class="small" style="margin-top:14px">Corrected:</p><div class="ex good">Handle,Title,Status,Variant Inventory Tracker,Variant Inventory Qty,Variant Inventory Policy,Variant Fulfillment Service,Variant Price
+mug,Blue mug,active,shopify,5,deny,manual,12.00</div></section>
+<div class="cta"><h3>The Cleaner fixes part of this</h3><p>It writes Active, Draft and Archived in lowercase, turns yes and no in the inventory policy column into continue and deny, and removes spaces around the words. Any other status or policy is reported with its row for you to decide. It neither fills nor reports empty cells in these columns, and it does not know which fulfillment services your shop has. The free checker looks at the Status column only, so check the other two by hand.</p><p>The Shopify Product CSV Cleaner is our paid tool on Apify: US$0.50 per cleaned file, with a report of every change. It needs a download link to your file. The demo run on a sample file is free.</p><a class="btn" href="https://apify.com/predictable_foothold/shopify-product-csv-cleaner?utm_source=csv-help&amp;utm_medium=web&amp;utm_campaign=status-inventory-policy-fulfillment-service">See the Cleaner on Apify</a><p style="margin:16px 0 0">Many files, or one you can&#x27;t put online? <a style="color:#fff" href="https://payhip.com/b/QDyt3">Get the offline Cleaner, US$19 once</a>. You open it in your desktop browser (tested in Chromium), and the file stays on your computer.</p></div>
+<section><h2>Other import problems</h2><ul class="more"><li><a href="accents-special-characters-garbled.html">Accents and symbols garbled in a Shopify product CSV</a></li><li><a href="barcode-sku-scientific-notation.html">Barcodes or SKUs turned into 1.23457E+12</a></li><li><a href="default-title-already-exists.html">&quot;Validation failed: The variant &#x27;Default Title&#x27; already exists&quot;</a></li><li><a href="illegal-quoting.html">&quot;Illegal quoting&quot; and &quot;Any value after quoted field isn&#x27;t allowed&quot;</a></li><li><a href="images-not-importing.html">Product images missing after a Shopify CSV import</a></li><li><a href="missing-headers-title.html">&quot;Missing headers: Title&quot; although the column is there</a></li><li><a href="prices-100-times-too-high.html">Prices 100 times too high after a Shopify CSV import</a></li><li><a href="../guide.html">All product CSV import errors</a></li><li><a href="../">Free product CSV checker</a></li></ul></section>
+<section class="card"><h3>Before you import again</h3><p>Keep a copy of your current product export, and import two or three products first.</p></section></main>
+<footer>Last updated 2026-12-28. This page counts visits, and the steps from here to our free checker, paid Cleaner and its download, without cookies. Nothing about your file is sent. An independent guide, not made by or affiliated with Shopify. Shopify is a trademark of Shopify Inc.</footer></div>
+<script src="../events.js"></script></body></html>
